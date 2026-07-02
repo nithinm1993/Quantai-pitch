@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuantAI — Pitch Deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-primary: #08090d;
+  --bg-card: rgba(255,255,255,0.04);
+  --bg-card-hover: rgba(255,255,255,0.07);
+  --text-primary: #f0f2f5;
+  --text-secondary: #8b92a5;
+  --text-dim: #5a6178;
+  --accent-quantum: #6c5ce7;
+  --accent-cyan: #00d2ff;
+  --accent-green: #00e676;
+  --accent-orange: #ff9100;
+  --accent-pink: #f857a6;
+  --gradient-quantum: linear-gradient(135deg, #6c5ce7, #00d2ff);
+  --gradient-warm: linear-gradient(135deg, #f857a6, #ff5858);
+  --gradient-cool: linear-gradient(135deg, #00d2ff, #00e676);
+  --gradient-sunset: linear-gradient(135deg, #ff9100, #f857a6);
+  --border: rgba(255,255,255,0.08);
+  --shadow-glow: 0 0 60px rgba(108,92,231,0.15);
+}
+
+html, body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ══════════════════════════════════════
+   Slide Container
+   ══════════════════════════════════════ */
+
+.deck {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 80px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(40px);
+  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s 0.5s;
+  overflow-y: auto;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  transition: opacity 0.5s ease, transform 0.5s ease, visibility 0s 0s;
+}
+
+.slide.exit-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+/* ══════════════════════════════════════
+   Background Effects
+   ══════════════════════════════════════ */
+
+.bg-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 40%, rgba(108,92,231,0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 60%, rgba(0,210,255,0.06), transparent),
+    radial-gradient(ellipse 50% 50% at 50% 90%, rgba(248,87,166,0.04), transparent);
+}
+
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ══════════════════════════════════════
+   Typography
+   ══════════════════════════════════════ */
+
+.slide-number {
+  position: fixed;
+  bottom: 24px;
+  right: 40px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dim);
+  font-family: 'JetBrains Mono', monospace;
+  z-index: 100;
+}
+
+.slide-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--gradient-quantum);
+  transition: width 0.4s ease;
+  z-index: 100;
+}
+
+h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+p, li {
+  font-size: clamp(14px, 1.3vw, 18px);
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.gradient-text {
+  background: var(--gradient-quantum);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-warm {
+  background: var(--gradient-warm);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-cool {
+  background: var(--gradient-cool);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-sunset {
+  background: var(--gradient-sunset);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: clamp(16px, 1.5vw, 22px);
+  color: var(--text-secondary);
+  font-weight: 400;
+  max-width: 720px;
+  margin-top: 16px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.tag.quantum {
+  border-color: rgba(108,92,231,0.3);
+  color: var(--accent-quantum);
+  background: rgba(108,92,231,0.08);
+}
+
+.tag.green {
+  border-color: rgba(0,230,118,0.3);
+  color: var(--accent-green);
+  background: rgba(0,230,118,0.08);
+}
+
+/* ══════════════════════════════════════
+   Layout Components
+   ══════════════════════════════════════ */
+
+.content-wrapper {
+  width: 100%;
+  max-width: 1200px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  width: 100%;
+  max-width: 1200px;
+  align-items: start;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.four-col {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(108,92,231,0.2);
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.card .icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.card .icon.quantum { background: rgba(108,92,231,0.15); }
+.card .icon.cyan { background: rgba(0,210,255,0.15); }
+.card .icon.green { background: rgba(0,230,118,0.15); }
+.card .icon.orange { background: rgba(255,145,0,0.15); }
+.card .icon.pink { background: rgba(248,87,166,0.15); }
+
+.card h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.card p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* Metric Stat */
+.stat {
+  text-align: center;
+  padding: 24px 16px;
+}
+
+.stat .value {
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.stat .label {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-top: 8px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Table */
+.slide-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+}
+
+.slide-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+}
+
+.slide-table td {
+  padding: 14px 16px;
+  font-size: 15px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.slide-table tr:hover td {
+  background: rgba(255,255,255,0.02);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge.hw { background: rgba(108,92,231,0.15); color: var(--accent-quantum); }
+.badge.sim { background: rgba(0,210,255,0.15); color: var(--accent-cyan); }
+.badge.cloud { background: rgba(0,230,118,0.15); color: var(--accent-green); }
+
+/* Pipeline */
+.pipeline {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  max-width: 1100px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pipeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px;
+  min-width: 100px;
+  text-align: center;
+}
+
+.pipeline-step .step-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.pipeline-step .step-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.pipeline-step .step-sub {
+  font-size: 10px;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+.pipeline-arrow {
+  font-size: 18px;
+  color: var(--text-dim);
+  margin: 0 2px;
+  margin-bottom: 20px;
+}
+
+/* Lists */
+ul.check-list {
+  list-style: none;
+  padding: 0;
+}
+
+ul.check-list li {
+  padding: 10px 0;
+  padding-left: 28px;
+  position: relative;
+  font-size: 16px;
+}
+
+ul.check-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--accent-green);
+  font-weight: 700;
+}
+
+/* CTA */
+.cta-box {
+  margin-top: 40px;
+  padding: 32px 48px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(108,92,231,0.12), rgba(0,210,255,0.08));
+  border: 1px solid rgba(108,92,231,0.2);
+  text-align: center;
+}
+
+.cta-box h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+/* Navigation */
+.nav-controls {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 100;
+}
+
+.nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(8,9,13,0.9);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: all 0.2s;
+  backdrop-filter: blur(10px);
+}
+
+.nav-btn:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(108,92,231,0.3);
+  color: var(--text-primary);
+}
+
+/* Logo area */
+.logo-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.logo-mark .orb {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--gradient-quantum);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+  color: white;
+  box-shadow: 0 0 30px rgba(108,92,231,0.3);
+}
+
+.logo-mark span {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .slide { padding: 40px 32px; }
+  .two-col, .three-col { grid-template-columns: 1fr; }
+  .four-col { grid-template-columns: 1fr 1fr; }
+  .pipeline { flex-wrap: wrap; }
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(108,92,231,0.2); }
+  50% { box-shadow: 0 0 40px rgba(108,92,231,0.4); }
+}
+
+.float { animation: float 4s ease-in-out infinite; }
+.pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+
+/* Section separator line */
+.divider {
+  width: 60px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--gradient-quantum);
+  margin: 20px 0;
+}
+
+/* Competitor comparison */
+.comparison-row {
+  display: grid;
+  grid-template-columns: 200px repeat(3, 1fr);
+  gap: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.comparison-row.header {
+  border-bottom: 1px solid var(--border);
+}
+
+.comparison-cell {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.comparison-cell.feature {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.comparison-cell.header {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+
+.comparison-cell.highlight {
+  background: rgba(108,92,231,0.06);
+}
+
+.check { color: var(--accent-green); font-weight: 700; }
+.cross { color: #ff4757; font-weight: 700; }
+.partial { color: var(--accent-orange); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="bg-mesh"></div>
+<div class="grid-overlay"></div>
+<div class="slide-progress" id="progress"></div>
+<div class="slide-number" id="slideNum"></div>
+
+<div class="deck" id="deck">
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 1: Title
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide active" data-slide="0">
+  <div style="text-align:center; max-width:900px;">
+    <div class="logo-mark" style="justify-content:center; margin-bottom:32px;">
+      <div class="orb pulse-glow">Q</div>
+      <span>QuantAI</span>
+    </div>
+    <h1 style="margin-bottom:20px;">
+      The Bridge Between<br>
+      <span class="gradient-text">AI and Quantum Computing</span>
+    </h1>
+    <p class="subtitle" style="margin:0 auto; max-width:640px;">
+      Enterprise-grade hybrid quantum-classical platform that turns natural language into quantum circuit execution — no quantum programming required.
+    </p>
+    <div style="margin-top:40px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <span class="tag quantum">Hybrid Quantum-Classical</span>
+      <span class="tag">Multi-Provider</span>
+      <span class="tag">On-Premises</span>
+    </div>
+    <p style="margin-top:48px; font-size:13px; color:var(--text-dim);">
+      July 2026 · Confidential
+    </p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 2: The Problem
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="1">
+  <div class="content-wrapper">
+    <span class="tag">The Problem</span>
+    <h2>Quantum computing is<br><span class="gradient-warm">locked behind expertise walls</span></h2>
+    <p class="subtitle">Businesses know quantum advantage is coming — but the barrier to entry is enormous.</p>
+    <div class="three-col" style="margin-top:40px;">
+      <div class="card">
+        <div class="icon pink">🎓</div>
+        <h3>PhD-Level Barrier</h3>
+        <p>Writing quantum circuits requires deep physics knowledge. 99% of enterprises don't have quantum programmers.</p>
+      </div>
+      <div class="card">
+        <div class="icon orange">🔗</div>
+        <h3>Fragmented Ecosystem</h3>
+        <p>IBM Qiskit, Google Cirq, Amazon Braket — each vendor has its own SDK, language, and workflow. No interoperability.</p>
+      </div>
+      <div class="card">
+        <div class="icon cyan">📊</div>
+        <h3>Data-Circuit Gap</h3>
+        <p>Real-world data has thousands of features. Quantum computers handle 8-32 qubits. No standard pipeline bridges this gap.</p>
+      </div>
+    </div>
+    <div style="margin-top:40px; padding:20px 28px; border-radius:12px; background:rgba(255,71,87,0.06); border:1px solid rgba(255,71,87,0.15);">
+      <p style="color:#ff6b81; font-size:15px; font-weight:500; margin:0;">
+        <strong>$1.3B</strong> is spent annually on quantum computing R&D, yet <strong>&lt;5%</strong> of enterprises have run a single quantum workload. The bottleneck isn't hardware — it's accessibility.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 3: The Solution
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="2">
+  <div class="content-wrapper">
+    <span class="tag quantum">The Solution</span>
+    <h2>QuantAI: <span class="gradient-text">Speak. Compute. Discover.</span></h2>
+    <p class="subtitle">An AI layer that translates business goals into quantum circuit execution — automatically.</p>
+    <div class="two-col" style="margin-top:40px;">
+      <div>
+        <ul class="check-list">
+          <li><strong>Natural Language Interface</strong> — Describe your goal. The LLM figures out the quantum circuit.</li>
+          <li><strong>Automatic Data Compression</strong> — Autoencoders bridge 10,000 features down to 8 qubits.</li>
+          <li><strong>Multi-Vendor Execution</strong> — Run on IBM, IonQ, Amazon Braket, or simulators — same code.</li>
+          <li><strong>Error-Mitigated Results</strong> — ZNE + readout correction makes noisy NISQ results usable.</li>
+          <li><strong>LLM-Generated Reports</strong> — Results explained in domain-specific language your team understands.</li>
+        </ul>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <div class="card" style="border-color:rgba(108,92,231,0.2); background:rgba(108,92,231,0.05);">
+          <p style="font-family:'JetBrains Mono',monospace; font-size:14px; color:var(--accent-cyan); margin-bottom:8px;">User says:</p>
+          <p style="color:var(--text-primary); font-size:16px; font-style:italic;">"Classify soil carbon potential from 512 sensor readings"</p>
+        </div>
+        <div style="text-align:center; font-size:24px; color:var(--text-dim);">↓</div>
+        <div class="card" style="border-color:rgba(0,230,118,0.2); background:rgba(0,230,118,0.05);">
+          <p style="font-family:'JetBrains Mono',monospace; font-size:14px; color:var(--accent-green); margin-bottom:8px;">QuantAI returns:</p>
+          <p style="color:var(--text-primary); font-size:16px;">Classification: <strong>High Carbon Potential</strong><br>Confidence: <strong>87.3%</strong> · 8-qubit VQC · 342ms</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 4: How It Works
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="3">
+  <div class="content-wrapper" style="text-align:center;">
+    <span class="tag quantum">Architecture</span>
+    <h2>How It Works</h2>
+    <p class="subtitle" style="margin:0 auto 12px;">End-to-end pipeline from natural language to quantum results</p>
+    <div class="pipeline">
+      <div class="pipeline-step">
+        <div class="step-icon" style="background:rgba(108,92,231,0.1);">💬</div>
+        <div class="step-label">User Input</div>
+        <div class="step-sub">Natural Language</div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="step-icon" style="background:rgba(0,210,255,0.1);">🧠</div>
+        <div class="step-label">LLM Agent</div>
+        <div class="step-sub">Intent + Payload</div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="step-icon" style="background:rgba(0,230,118,0.1);">🗜️</div>
+        <div class="step-label">Autoencoder</div>
+        <div class="step-sub">512→8 dim</div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="step-icon" style="background:rgba(248,87,166,0.1);">⚛️</div>
+        <div class="step-label">VQC</div>
+        <div class="step-sub">Quantum Circuit</div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="step-icon" style="background:rgba(255,145,0,0.1);">🛡️</div>
+        <div class="step-label">Mitigation</div>
+        <div class="step-sub">ZNE + REM</div>
+      </div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step">
+        <div class="step-icon" style="background:rgba(108,92,231,0.1);">📊</div>
+        <div class="step-label">Report</div>
+        <div class="step-sub">AI Analysis</div>
+      </div>
+    </div>
+    <div class="three-col" style="margin-top:36px; text-align:left;">
+      <div class="card">
+        <h3 style="font-size:15px;"><span class="gradient-text">Intent Classification</span></h3>
+        <p style="font-size:13px;">LLM classifies user input as CONVERSATIONAL, QUANTUM_TASK, or INFORMATION — so "hi" never triggers a quantum pipeline.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;"><span class="gradient-cool">Hybrid VQC Model</span></h3>
+        <p style="font-size:13px;">PennyLane quantum circuit natively integrated with PyTorch autograd. AmplitudeEmbedding → StronglyEntanglingLayers → PauliZ measurements.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;"><span class="gradient-sunset">Semantic Memory</span></h3>
+        <p style="font-size:13px;">FAISS vector store remembers past executions. The LLM references historical results to avoid redundant computations.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 5: Key Numbers
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="4">
+  <div class="content-wrapper" style="text-align:center;">
+    <span class="tag green">Platform Capabilities</span>
+    <h2>By the Numbers</h2>
+    <div class="four-col" style="margin-top:48px;">
+      <div class="stat">
+        <div class="value gradient-text">7</div>
+        <div class="label">LLM Providers</div>
+      </div>
+      <div class="stat">
+        <div class="value gradient-cool">7</div>
+        <div class="label">Quantum Backends</div>
+      </div>
+      <div class="stat">
+        <div class="value gradient-warm">127</div>
+        <div class="label">Max QPU Qubits</div>
+      </div>
+      <div class="stat">
+        <div class="value gradient-sunset">6</div>
+        <div class="label">Built-in Domains</div>
+      </div>
+    </div>
+    <div class="four-col" style="margin-top:24px;">
+      <div class="stat">
+        <div class="value gradient-text">40+</div>
+        <div class="label">Config Options</div>
+      </div>
+      <div class="stat">
+        <div class="value gradient-cool">19</div>
+        <div class="label">Backend Modules</div>
+      </div>
+      <div class="stat">
+        <div class="value gradient-warm">6</div>
+        <div class="label">DB Tables</div>
+      </div>
+      <div class="stat">
+        <div class="value gradient-sunset">2</div>
+        <div class="label">Lines to Cloud</div>
+      </div>
+    </div>
+    <div style="margin-top:40px; padding:20px 28px; border-radius:12px; background:rgba(0,230,118,0.06); border:1px solid rgba(0,230,118,0.15);">
+      <p style="color:var(--accent-green); font-size:15px; font-weight:500; margin:0;">
+        From local SQLite + FAISS to cloud PostgreSQL + pgvector — <strong>change 2 lines in .env</strong>. Zero code changes.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 6: Quantum Backends
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="5">
+  <div class="content-wrapper">
+    <span class="tag quantum">Hardware</span>
+    <h2>Multi-Vendor <span class="gradient-text">Quantum Access</span></h2>
+    <p class="subtitle">One platform, every major quantum computer. No vendor lock-in.</p>
+    <table class="slide-table" style="margin-top:32px;">
+      <thead>
+        <tr>
+          <th>Backend</th>
+          <th>Type</th>
+          <th>Qubits</th>
+          <th>Technology</th>
+          <th>Topology</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>IBM Quantum</strong></td>
+          <td><span class="badge hw">Hardware</span></td>
+          <td>127</td>
+          <td>Superconducting transmon</td>
+          <td>Heavy-hex</td>
+        </tr>
+        <tr>
+          <td><strong>IonQ Forte</strong></td>
+          <td><span class="badge hw">Hardware</span></td>
+          <td>36</td>
+          <td>Trapped-ion</td>
+          <td>All-to-all</td>
+        </tr>
+        <tr>
+          <td><strong>IQM Garnet</strong> (OpenQuantum)</td>
+          <td><span class="badge hw">Hardware</span></td>
+          <td>20</td>
+          <td>Superconducting</td>
+          <td>Square-lattice</td>
+        </tr>
+        <tr>
+          <td><strong>Amazon Braket</strong></td>
+          <td><span class="badge hw">Hardware</span></td>
+          <td>79</td>
+          <td>Multi-vendor (IonQ, Rigetti, OQC)</td>
+          <td>Varies</td>
+        </tr>
+        <tr>
+          <td><strong>BlueQubit</strong></td>
+          <td><span class="badge cloud">Cloud Sim</span></td>
+          <td>30</td>
+          <td>GPU-accelerated</td>
+          <td>Full</td>
+        </tr>
+        <tr>
+          <td><strong>PennyLane Lightning</strong></td>
+          <td><span class="badge sim">Simulator</span></td>
+          <td>20</td>
+          <td>C++ state-vector</td>
+          <td>Any</td>
+        </tr>
+        <tr>
+          <td><strong>NVIDIA cuQuantum</strong></td>
+          <td><span class="badge sim">Simulator</span></td>
+          <td>30+</td>
+          <td>CUDA state-vector</td>
+          <td>Any</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 7: LLM Providers
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="6">
+  <div class="content-wrapper">
+    <span class="tag">AI Layer</span>
+    <h2>7 LLM Providers, <span class="gradient-cool">One Interface</span></h2>
+    <p class="subtitle">Automatic fallback chain ensures the platform never goes down.</p>
+    <div class="two-col" style="margin-top:36px;">
+      <div>
+        <table class="slide-table">
+          <thead>
+            <tr><th>Provider</th><th>Models</th><th>Latency</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Google Gemini</strong></td><td>2.5 Flash / Pro</td><td>Low</td></tr>
+            <tr><td><strong>OpenAI</strong></td><td>GPT-4o</td><td>Low</td></tr>
+            <tr><td><strong>Anthropic</strong></td><td>Claude Sonnet 4</td><td>Medium</td></tr>
+            <tr><td><strong>Groq</strong></td><td>Llama 3.3 70B</td><td>Very Low</td></tr>
+            <tr><td><strong>DeepSeek</strong></td><td>DeepSeek Chat</td><td>Low</td></tr>
+            <tr><td><strong>Ollama</strong></td><td>Any GGUF</td><td>Varies</td></tr>
+            <tr><td><strong>Local LoRA</strong></td><td>Custom fine-tuned</td><td>Varies</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3 style="font-size:15px;">Automatic Fallback Chain</h3>
+          <div style="margin-top:12px; font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--text-secondary); line-height:2;">
+            <span style="color:var(--accent-green);">Primary</span> →
+            <span style="color:var(--accent-cyan);">Gemini</span> →
+            <span style="color:var(--accent-quantum);">OpenAI</span> →
+            <span style="color:var(--accent-orange);">Claude</span> →
+            <span style="color:var(--accent-pink);">Groq</span> →
+            <span style="color:var(--text-dim);">Ollama</span>
+          </div>
+          <p style="font-size:13px; margin-top:12px;">If the primary provider fails (rate limit, bad key), the system automatically falls through until one works.</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:15px;">BYOK Architecture</h3>
+          <p style="font-size:13px;">No master API keys. Each enterprise brings their own keys via the Settings UI. Keys are stored in <code>.env</code>, never leave the machine.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 8: Use Cases / Domains
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="7">
+  <div class="content-wrapper" style="text-align:center;">
+    <span class="tag">Use Cases</span>
+    <h2>Built for <span class="gradient-sunset">Real Industries</span></h2>
+    <p class="subtitle" style="margin:0 auto;">Domain-specific quantum classification, optimization, and anomaly detection.</p>
+    <div class="three-col" style="margin-top:40px; text-align:left;">
+      <div class="card">
+        <div class="icon green">🌾</div>
+        <h3>AgriTech</h3>
+        <p>Classify soil carbon potential, predict crop yield risk, and optimize fertilizer allocation from sensor networks.</p>
+        <p style="font-size:12px; color:var(--accent-green); margin-top:8px; font-weight:600;">Labels: Normal Yield · Yield Risk · Drought Alert</p>
+      </div>
+      <div class="card">
+        <div class="icon quantum">💹</div>
+        <h3>Finance</h3>
+        <p>Portfolio optimization via quantum cost functions. Market sentiment classification with Bullish/Neutral/Bearish labels.</p>
+        <p style="font-size:12px; color:var(--accent-quantum); margin-top:8px; font-weight:600;">Labels: Bullish · Neutral · Bearish</p>
+      </div>
+      <div class="card">
+        <div class="icon cyan">🌐</div>
+        <h3>IoT / Cybersecurity</h3>
+        <p>Real-time anomaly detection in telemetry streams. Quantum-enhanced pattern recognition for threat identification.</p>
+        <p style="font-size:12px; color:var(--accent-cyan); margin-top:8px; font-weight:600;">Labels: Normal · Anomaly</p>
+      </div>
+      <div class="card">
+        <div class="icon orange">⚕️</div>
+        <h3>Medical</h3>
+        <p>Custom domain for pathology classification. Three-class diagnostic output with confidence scoring.</p>
+        <p style="font-size:12px; color:var(--accent-orange); margin-top:8px; font-weight:600;">Labels: Benign · Suspicious · Malignant</p>
+      </div>
+      <div class="card">
+        <div class="icon pink">⚛️</div>
+        <h3>Physics / HEP</h3>
+        <p>Particle classification in high-energy physics. Validated with Higgs boson decay channel detection.</p>
+        <p style="font-size:12px; color:var(--accent-pink); margin-top:8px; font-weight:600;">Tested: 8-qubit VQC on CERN data</p>
+      </div>
+      <div class="card">
+        <div class="icon green">🔒</div>
+        <h3>Risk Assessment</h3>
+        <p>Multi-tier risk scoring for insurance, compliance, and operational risk. Three-class quantum classification.</p>
+        <p style="font-size:12px; color:var(--accent-green); margin-top:8px; font-weight:600;">Labels: Low Risk · Medium Risk · High Risk</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 9: Competitive Advantage
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="8">
+  <div class="content-wrapper">
+    <span class="tag">Moat</span>
+    <h2>Why QuantAI <span class="gradient-text">Wins</span></h2>
+    <p class="subtitle">No other platform combines NL→Quantum with multi-vendor execution.</p>
+    <div style="margin-top:32px; border:1px solid var(--border); border-radius:16px; overflow:hidden;">
+      <div class="comparison-row header">
+        <div class="comparison-cell header feature">Feature</div>
+        <div class="comparison-cell header highlight" style="text-align:center;">QuantAI</div>
+        <div class="comparison-cell header" style="text-align:center;">IBM Qiskit</div>
+        <div class="comparison-cell header" style="text-align:center;">Amazon Braket</div>
+      </div>
+      <div class="comparison-row">
+        <div class="comparison-cell feature">Natural Language Input</div>
+        <div class="comparison-cell highlight" style="text-align:center;"><span class="check">✓</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="cross">✗</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="cross">✗</span></div>
+      </div>
+      <div class="comparison-row">
+        <div class="comparison-cell feature">Auto Data Compression</div>
+        <div class="comparison-cell highlight" style="text-align:center;"><span class="check">✓</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="cross">✗</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="cross">✗</span></div>
+      </div>
+      <div class="comparison-row">
+        <div class="comparison-cell feature">Multi-Vendor QPU</div>
+        <div class="comparison-cell highlight" style="text-align:center;"><span class="check">✓ (7)</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="partial">IBM only</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="partial">AWS only</span></div>
+      </div>
+      <div class="comparison-row">
+        <div class="comparison-cell feature">Multi-LLM Reasoning</div>
+        <div class="comparison-cell highlight" style="text-align:center;"><span class="check">✓ (7)</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="cross">✗</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="cross">✗</span></div>
+      </div>
+      <div class="comparison-row">
+        <div class="comparison-cell feature">Error Mitigation</div>
+        <div class="comparison-cell highlight" style="text-align:center;"><span class="check">ZNE + REM</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="partial">Basic</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="cross">✗</span></div>
+      </div>
+      <div class="comparison-row">
+        <div class="comparison-cell feature">On-Premises Deploy</div>
+        <div class="comparison-cell highlight" style="text-align:center;"><span class="check">✓</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="partial">Partial</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="cross">Cloud only</span></div>
+      </div>
+      <div class="comparison-row">
+        <div class="comparison-cell feature">No-Code Dashboard</div>
+        <div class="comparison-cell highlight" style="text-align:center;"><span class="check">✓</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="cross">Jupyter</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="cross">Console</span></div>
+      </div>
+      <div class="comparison-row">
+        <div class="comparison-cell feature">BYOK (No Master Key)</div>
+        <div class="comparison-cell highlight" style="text-align:center;"><span class="check">✓</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="cross">Vendor key</span></div>
+        <div class="comparison-cell" style="text-align:center;"><span class="cross">AWS IAM</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 10: Technology Stack
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="9">
+  <div class="content-wrapper">
+    <span class="tag">Built With</span>
+    <h2>Technology <span class="gradient-cool">Stack</span></h2>
+    <div class="two-col" style="margin-top:36px;">
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3 style="font-size:15px; margin-bottom:12px;">Frontend</h3>
+          <p style="font-size:14px;">Next.js 16 · React 19 · TypeScript · Turbopack<br>
+          7 dashboard pages · 8 shared components · DashboardContext (shared state)</p>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3 style="font-size:15px; margin-bottom:12px;">Backend API</h3>
+          <p style="font-size:14px;">FastAPI · Python 3.11+ · Pydantic v2 · Async/await<br>
+          8 API endpoints · JWT + API Key auth · CORS middleware</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:15px; margin-bottom:12px;">Database & Memory</h3>
+          <p style="font-size:14px;">SQLAlchemy 2.0 · SQLite (local) / PostgreSQL (cloud)<br>
+          FAISS (local) / pgvector (cloud) · 6 ORM models · UUID PKs</p>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3 style="font-size:15px; margin-bottom:12px;">AI / LLM Layer</h3>
+          <p style="font-size:14px;">LangChain · MCP-compliant tools · Multi-provider factory<br>
+          Agentic orchestrator with intent classification · Hybrid memory (buffer + vector)</p>
+        </div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3 style="font-size:15px; margin-bottom:12px;">Quantum Engine</h3>
+          <p style="font-size:14px;">PennyLane · PyTorch autograd interface · HybridVQC nn.Module<br>
+          AmplitudeEmbedding · StronglyEntanglingLayers · Backprop + Parameter-Shift</p>
+        </div>
+        <div class="card">
+          <h3 style="font-size:15px; margin-bottom:12px;">Infrastructure</h3>
+          <p style="font-size:14px;">Celery + Redis (async) · Health DAG (preflight checks)<br>
+          ZNE + Readout Error Mitigation · Noise simulation profiles · Auto-fallback</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 11: Deployment Model
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="10">
+  <div class="content-wrapper" style="text-align:center;">
+    <span class="tag green">Deployment</span>
+    <h2>On-Premises <span class="gradient-cool">Appliance Model</span></h2>
+    <p class="subtitle" style="margin:0 auto;">Data never leaves your infrastructure. Cloud migration when you're ready.</p>
+    <div class="three-col" style="margin-top:40px; text-align:left;">
+      <div class="card" style="border-color:rgba(0,230,118,0.2);">
+        <div class="icon green">💻</div>
+        <h3>Local (Day 1)</h3>
+        <ul class="check-list" style="margin-top:8px;">
+          <li style="font-size:14px;">SQLite database</li>
+          <li style="font-size:14px;">FAISS vector store</li>
+          <li style="font-size:14px;">File-based model weights</li>
+          <li style="font-size:14px;">Zero external dependencies</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:rgba(0,210,255,0.2);">
+        <div class="icon cyan">☁️</div>
+        <h3>Cloud (When Ready)</h3>
+        <ul class="check-list" style="margin-top:8px;">
+          <li style="font-size:14px;">PostgreSQL + pgvector</li>
+          <li style="font-size:14px;">Redis + Celery workers</li>
+          <li style="font-size:14px;">S3/GCS model storage</li>
+          <li style="font-size:14px;">Container orchestration</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:rgba(108,92,231,0.2);">
+        <div class="icon quantum">🔄</div>
+        <h3>Migration Path</h3>
+        <div style="margin-top:12px; font-family:'JetBrains Mono',monospace; font-size:12px; line-height:1.8; color:var(--text-secondary);">
+          <div style="color:#ff6b81;">- DATABASE_URL=sqlite:///data/q.db</div>
+          <div style="color:var(--accent-green);">+ DATABASE_URL=postgresql://...</div>
+          <div style="margin-top:4px; color:#ff6b81;">- VECTOR_STORE_BACKEND=faiss</div>
+          <div style="color:var(--accent-green);">+ VECTOR_STORE_BACKEND=pgvector</div>
+        </div>
+        <p style="font-size:13px; margin-top:12px; color:var(--accent-quantum); font-weight:600;">2 lines. Zero code changes.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 12: Scalability
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="11">
+  <div class="content-wrapper">
+    <span class="tag quantum">Future-Proof</span>
+    <h2>Scales With <span class="gradient-text">Quantum Hardware</span></h2>
+    <p class="subtitle">Architecture is qubit-count-agnostic. As QPUs grow, QuantAI grows with them.</p>
+    <div class="two-col" style="margin-top:36px;">
+      <div>
+        <table class="slide-table">
+          <thead>
+            <tr><th>Qubits</th><th>Params</th><th>Amplitudes</th><th>Mode</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>4</td><td>48</td><td>16</td><td><span class="badge sim">Sim</span></td></tr>
+            <tr><td>8</td><td>96</td><td>256</td><td><span class="badge sim">Sim</span></td></tr>
+            <tr><td>16</td><td>288</td><td>65K</td><td><span class="badge cloud">Cloud</span></td></tr>
+            <tr><td>32</td><td>768</td><td>4.3B</td><td><span class="badge hw">QPU</span></td></tr>
+            <tr><td>127</td><td>3,048</td><td>2<sup>127</sup></td><td><span class="badge hw">IBM Eagle</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3 style="font-size:15px;">How Scaling Works</h3>
+          <ul class="check-list" style="margin-top:8px;">
+            <li style="font-size:14px;"><strong>Autoencoder</strong>: Change latent dim (4, 8, 16, 32...)</li>
+            <li style="font-size:14px;"><strong>VQC</strong>: n_qubits param at runtime</li>
+            <li style="font-size:14px;"><strong>Weights</strong>: Per-config checkpoints</li>
+            <li style="font-size:14px;"><strong>Backend</strong>: Add new QPU in 4 lines</li>
+          </ul>
+        </div>
+        <div class="card" style="background:rgba(108,92,231,0.06); border-color:rgba(108,92,231,0.2);">
+          <p style="font-size:14px; color:var(--text-primary); font-weight:500;">
+            When 1000-qubit QPUs arrive, QuantAI is ready. Add the backend, set latent_dim=1024, deploy. <span style="color:var(--accent-quantum);">No architecture changes needed.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 13: Business Model
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="12">
+  <div class="content-wrapper" style="text-align:center;">
+    <span class="tag">Business</span>
+    <h2>Go-To-Market <span class="gradient-sunset">Strategy</span></h2>
+    <div class="three-col" style="margin-top:40px; text-align:left;">
+      <div class="card" style="border-color:rgba(0,210,255,0.2);">
+        <div class="icon cyan">🏢</div>
+        <h3>Enterprise License</h3>
+        <p>On-premises deployment with custom domain labels, SSO integration, and dedicated support.</p>
+        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
+          <p style="font-size:24px; font-weight:800; color:var(--text-primary);">$50K–$200K<span style="font-size:14px; font-weight:400; color:var(--text-dim);">/year</span></p>
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(108,92,231,0.2);">
+        <div class="icon quantum">⚡</div>
+        <h3>QPU Credits</h3>
+        <p>Managed quantum compute brokerage. Customers pay per quantum circuit execution across any vendor.</p>
+        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
+          <p style="font-size:24px; font-weight:800; color:var(--text-primary);">Usage-Based<span style="font-size:14px; font-weight:400; color:var(--text-dim);"> metering</span></p>
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(0,230,118,0.2);">
+        <div class="icon green">🎓</div>
+        <h3>Professional Services</h3>
+        <p>Custom domain label design, VQC architecture consulting, and quantum readiness assessments.</p>
+        <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
+          <p style="font-size:24px; font-weight:800; color:var(--text-primary);">$500–$1K<span style="font-size:14px; font-weight:400; color:var(--text-dim);">/hour</span></p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:32px; padding:20px 28px; border-radius:12px; background:var(--bg-card); border:1px solid var(--border);">
+      <p style="font-size:15px; color:var(--text-secondary); margin:0;">
+        <strong style="color:var(--text-primary);">Target Market:</strong> Financial services, pharma, energy, defense, and AgriTech enterprises with $10M+ IT budgets seeking quantum advantage without building quantum teams.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 14: Roadmap
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="13">
+  <div class="content-wrapper">
+    <span class="tag">Roadmap</span>
+    <h2>What's <span class="gradient-cool">Next</span></h2>
+    <div class="two-col" style="margin-top:36px;">
+      <div>
+        <div class="card" style="margin-bottom:16px; border-left:3px solid var(--accent-green);">
+          <p style="font-size:12px; color:var(--accent-green); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">✓ Complete — v1.0</p>
+          <h3 style="font-size:16px;">Core Platform</h3>
+          <p style="font-size:14px;">LLM orchestrator, VQC circuits, autoencoder pipeline, 7 quantum backends, 7 LLM providers, dashboard, error mitigation, health DAG, BYOK architecture.</p>
+        </div>
+        <div class="card" style="margin-bottom:16px; border-left:3px solid var(--accent-cyan);">
+          <p style="font-size:12px; color:var(--accent-cyan); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Q3 2026</p>
+          <h3 style="font-size:16px;">QAOA Optimizer</h3>
+          <p style="font-size:14px;">Combinatorial optimization module for supply chain, scheduling, and routing problems using Quantum Approximate Optimization.</p>
+        </div>
+        <div class="card" style="border-left:3px solid var(--accent-cyan);">
+          <p style="font-size:12px; color:var(--accent-cyan); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Q3 2026</p>
+          <h3 style="font-size:16px;">VQE Molecular Simulator</h3>
+          <p style="font-size:14px;">Molecular ground-state energy estimation for drug discovery and materials science applications.</p>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px; border-left:3px solid var(--accent-orange);">
+          <p style="font-size:12px; color:var(--accent-orange); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Q4 2026</p>
+          <h3 style="font-size:16px;">Production Hardening</h3>
+          <p style="font-size:14px;">Docker containerization, QASM validation, rate limiting, RBAC multi-tenancy, and SOC 2 compliance preparation.</p>
+        </div>
+        <div class="card" style="margin-bottom:16px; border-left:3px solid var(--accent-orange);">
+          <p style="font-size:12px; color:var(--accent-orange); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Q4 2026</p>
+          <h3 style="font-size:16px;">Quantum Kernel Methods</h3>
+          <p style="font-size:14px;">Quantum-enhanced SVM for datasets where classical kernels underperform. Automatic kernel selection.</p>
+        </div>
+        <div class="card" style="border-left:3px solid var(--accent-pink);">
+          <p style="font-size:12px; color:var(--accent-pink); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">2027</p>
+          <h3 style="font-size:16px;">Error Correction (QEC)</h3>
+          <p style="font-size:14px;">Logical qubit encoding via surface codes as hardware matures. Transition from NISQ mitigation to fault-tolerant circuits.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 15: Closing / CTA
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="14">
+  <div style="text-align:center; max-width:800px;">
+    <div class="logo-mark" style="justify-content:center; margin-bottom:32px;">
+      <div class="orb pulse-glow" style="width:56px; height:56px; font-size:26px;">Q</div>
+      <span style="font-size:32px;">QuantAI</span>
+    </div>
+    <h1 style="margin-bottom:20px;">
+      Quantum Computing<br>
+      <span class="gradient-text">Made Accessible</span>
+    </h1>
+    <p class="subtitle" style="margin:0 auto; font-size:20px; max-width:600px;">
+      The platform that turns any AI engineer into a quantum engineer — without writing a single quantum gate.
+    </p>
+
+    <div class="four-col" style="margin-top:48px;">
+      <div class="stat">
+        <div class="value" style="font-size:36px;" class="gradient-text"><span class="gradient-text">7</span></div>
+        <div class="label">QPU Backends</div>
+      </div>
+      <div class="stat">
+        <div class="value" style="font-size:36px;"><span class="gradient-cool">7</span></div>
+        <div class="label">LLM Providers</div>
+      </div>
+      <div class="stat">
+        <div class="value" style="font-size:36px;"><span class="gradient-warm">127</span></div>
+        <div class="label">Max Qubits</div>
+      </div>
+      <div class="stat">
+        <div class="value" style="font-size:36px;"><span class="gradient-sunset">0</span></div>
+        <div class="label">Lines of Quantum Code</div>
+      </div>
+    </div>
+
+    <div class="cta-box" style="margin-top:48px;">
+      <h3>Let's discuss how QuantAI can accelerate your quantum strategy.</h3>
+      <p style="margin-top:8px; color:var(--text-secondary);">On-premises deployment · Proof of concept in days · No quantum expertise required</p>
+    </div>
+
+    <p style="margin-top:40px; font-size:13px; color:var(--text-dim);">
+      Confidential · July 2026 · Version 1.0
+    </p>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- Navigation -->
+<div class="nav-controls">
+  <button class="nav-btn" onclick="prevSlide()" title="Previous (← or ↑)">‹</button>
+  <button class="nav-btn" onclick="nextSlide()" title="Next (→ or ↓ or Space)">›</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const progress = document.getElementById('progress');
+const slideNum = document.getElementById('slideNum');
+let current = 0;
+
+function showSlide(n) {
+  if (n < 0 || n >= slides.length) return;
+
+  slides[current].classList.remove('active');
+  slides[current].classList.add('exit-left');
+
+  setTimeout(() => {
+    slides[current].classList.remove('exit-left');
+    current = n;
+    slides[current].classList.add('active');
+    updateUI();
+  }, 50);
+
+  current = n;
+  slides[current].classList.add('active');
+  updateUI();
+}
+
+function nextSlide() {
+  if (current < slides.length - 1) {
+    slides[current].classList.remove('active');
+    current++;
+    slides[current].classList.add('active');
+    updateUI();
+  }
+}
+
+function prevSlide() {
+  if (current > 0) {
+    slides[current].classList.remove('active');
+    current--;
+    slides[current].classList.add('active');
+    updateUI();
+  }
+}
+
+function updateUI() {
+  const pct = ((current + 1) / slides.length) * 100;
+  progress.style.width = pct + '%';
+  slideNum.textContent = (current + 1) + ' / ' + slides.length;
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+    e.preventDefault();
+    nextSlide();
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    prevSlide();
+  } else if (e.key === 'Home') {
+    e.preventDefault();
+    slides[current].classList.remove('active');
+    current = 0;
+    slides[current].classList.add('active');
+    updateUI();
+  } else if (e.key === 'End') {
+    e.preventDefault();
+    slides[current].classList.remove('active');
+    current = slides.length - 1;
+    slides[current].classList.add('active');
+    updateUI();
+  }
+});
+
+// Touch / swipe
+let touchStartX = 0;
+document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+document.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(dx) > 50) {
+    dx < 0 ? nextSlide() : prevSlide();
+  }
+});
+
+updateUI();
+</script>
+</body>
+</html>
