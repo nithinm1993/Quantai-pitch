@@ -758,22 +758,22 @@ ul.check-list li::before {
         <div class="label">Max QPU Qubits</div>
       </div>
       <div class="stat">
-        <div class="value gradient-sunset">6</div>
-        <div class="label">Built-in Domains</div>
+        <div class="value gradient-sunset">19</div>
+        <div class="label">Quantum Agents</div>
       </div>
     </div>
     <div class="four-col" style="margin-top:24px;">
       <div class="stat">
-        <div class="value gradient-text">40+</div>
+        <div class="value gradient-text">45+</div>
         <div class="label">Config Options</div>
       </div>
       <div class="stat">
-        <div class="value gradient-cool">19</div>
+        <div class="value gradient-cool">28</div>
         <div class="label">Backend Modules</div>
       </div>
       <div class="stat">
-        <div class="value gradient-warm">6</div>
-        <div class="label">DB Tables</div>
+        <div class="value gradient-warm">329</div>
+        <div class="label">Verified Tests</div>
       </div>
       <div class="stat">
         <div class="value gradient-sunset">2</div>
@@ -958,9 +958,111 @@ ul.check-list li::before {
 </div>
 
 <!-- ════════════════════════════════════════════════════════════
-     SLIDE 9: Competitive Advantage
+     SLIDE 9: Specialized Quantum Agents
      ════════════════════════════════════════════════════════════ -->
 <div class="slide" data-slide="8">
+  <div class="content-wrapper">
+    <span class="tag quantum">Quantum Engines</span>
+    <h2>19 Specialized <span class="gradient-text">Quantum Agents</span></h2>
+    <p class="subtitle">Purpose-built algorithm engines covering machine learning, optimization, finance, and cryptography.</p>
+    <div class="three-col" style="margin-top:36px; gap:20px;">
+      <div class="card">
+        <div class="icon pink">🧠</div>
+        <h3 style="font-size:15px; font-weight:700;">Quantum Machine Learning</h3>
+        <ul style="list-style:none; padding:0; margin-top:8px; font-size:13px; line-height:1.8; color:var(--text-secondary);">
+          <li><strong>VQC</strong> — Variational Classifier</li>
+          <li><strong>QSVM</strong> — Support Vector Machine</li>
+          <li><strong>QNN</strong> — Quantum Neural Network</li>
+          <li><strong>Boltzmann</strong> — Generative Model</li>
+          <li><strong>QGAN</strong> — Adversarial Network</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon orange">⚡</div>
+        <h3 style="font-size:15px; font-weight:700;">Optimization & Search</h3>
+        <ul style="list-style:none; padding:0; margin-top:8px; font-size:13px; line-height:1.8; color:var(--text-secondary);">
+          <li><strong>QAOA</strong> — Combinatorial (MaxCut/TSP)</li>
+          <li><strong>Q-Walk</strong> — Graph Traversal & Search</li>
+          <li><strong>Annealing</strong> — Energy Minimizer</li>
+          <li><strong>Grover</strong> — Unstructured Database Search</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon green">💹</div>
+        <h3 style="font-size:15px; font-weight:700;">Quantum Finance</h3>
+        <ul style="list-style:none; padding:0; margin-top:8px; font-size:13px; line-height:1.8; color:var(--text-secondary);">
+          <li><strong>Monte Carlo</strong> — Amplitude Option Pricer</li>
+          <li><strong>Portfolio</strong> — Markowitz Asset Allocator</li>
+          <li><strong>Credit Risk</strong> — Default Risk Estimator</li>
+        </ul>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:20px; gap:20px;">
+      <div class="card">
+        <div class="icon cyan">⚛️</div>
+        <h3 style="font-size:15px; font-weight:700;">Physics & Chemistry Simulation</h3>
+        <ul style="list-style:none; padding:0; margin-top:8px; font-size:13px; line-height:1.8; color:var(--text-secondary); display:grid; grid-template-columns: 1fr 1fr; gap: 4px 16px;">
+          <li><strong>VQE</strong> — Molecular Ground State</li>
+          <li><strong>ADAPT-VQE</strong> — Adaptive Ansatz</li>
+          <li><strong>QPE</strong> — Phase Estimation</li>
+          <li><strong>Trotter Sim</strong> — Dynamics Evolution</li>
+          <li><strong>Fermi-Hubbard</strong> — Lattice Solver</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="icon pink">🔒</div>
+        <h3 style="font-size:15px; font-weight:700;">Quantum Cryptography</h3>
+        <ul style="list-style:none; padding:0; margin-top:8px; font-size:13px; line-height:1.8; color:var(--text-secondary);">
+          <li><strong>Shor's</strong> — Integer Factorization (RSA Threat)</li>
+          <li><strong>BV Algorithm</strong> — Secret String Discovery</li>
+          <li><strong>QKD</strong> — Key Distribution (BB84 / E91)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 10: Quantum Router & QPU Graduation
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="9">
+  <div class="content-wrapper">
+    <span class="tag quantum">Execution Layer</span>
+    <h2>Intelligent Routing & <span class="gradient-cool">Hardware Graduation</span></h2>
+    <p class="subtitle">From natural language intent to real quantum hardware execution — automatically.</p>
+    <div class="two-col" style="margin-top:36px; align-items: stretch;">
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="icon cyan" style="margin-bottom:12px;">🔀</div>
+          <h3 style="font-size:17px; margin-bottom:8px;">LLM-Powered Quantum Router</h3>
+          <p style="font-size:13.5px; line-height:1.65; color:var(--text-secondary);">
+            QuantAI includes a standalone <strong>Quantum Router</strong> module. It parses natural language prompts, matches intents, and dispatches tasks to the correct agent of the 19 quantum algorithms.
+          </p>
+        </div>
+        <div style="margin-top:16px; padding:12px; border-radius:8px; background:rgba(0,210,255,0.05); border:1px solid rgba(0,210,255,0.15); font-size:12.5px; font-family:'JetBrains Mono',monospace; color:var(--accent-cyan);">
+          Fallback: In-memory keyword classifier scores and matches tokens if the LLM is offline.
+        </div>
+      </div>
+      <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div class="icon green" style="margin-bottom:12px;">🛡️</div>
+          <h3 style="font-size:17px; margin-bottom:8px;">QPU Backend Manager & Health DAG</h3>
+          <p style="font-size:13.5px; line-height:1.65; color:var(--text-secondary);">
+            Graduates execution from simulators to physical quantum hardware (IBM, IonQ, Braket) via <code>.env</code>. Prior to execution, runs a pre-flight <strong>Health DAG</strong> to check device status.
+          </p>
+        </div>
+        <div style="margin-top:16px; font-size:12px; font-family:'JetBrains Mono',monospace; color:var(--text-dim); line-height:1.5;">
+          Network → Auth → Device → Calibration → [ReadyForQPU]
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SLIDE 9: Competitive Advantage
+     ════════════════════════════════════════════════════════════ -->
+<div class="slide" data-slide="10">
   <div class="content-wrapper">
     <span class="tag">Moat</span>
     <h2>Why QuantAI <span class="gradient-text">Wins</span></h2>
@@ -1027,7 +1129,7 @@ ul.check-list li::before {
 <!-- ════════════════════════════════════════════════════════════
      SLIDE 10: Technology Stack
      ════════════════════════════════════════════════════════════ -->
-<div class="slide" data-slide="9">
+<div class="slide" data-slide="11">
   <div class="content-wrapper">
     <span class="tag">Built With</span>
     <h2>Technology <span class="gradient-cool">Stack</span></h2>
@@ -1073,7 +1175,7 @@ ul.check-list li::before {
 <!-- ════════════════════════════════════════════════════════════
      SLIDE 11: Deployment Model
      ════════════════════════════════════════════════════════════ -->
-<div class="slide" data-slide="10">
+<div class="slide" data-slide="12">
   <div class="content-wrapper" style="text-align:center;">
     <span class="tag green">Deployment</span>
     <h2>On-Premises <span class="gradient-cool">Appliance Model</span></h2>
@@ -1117,7 +1219,7 @@ ul.check-list li::before {
 <!-- ════════════════════════════════════════════════════════════
      SLIDE 12: Scalability
      ════════════════════════════════════════════════════════════ -->
-<div class="slide" data-slide="11">
+<div class="slide" data-slide="13">
   <div class="content-wrapper">
     <span class="tag quantum">Future-Proof</span>
     <h2>Scales With <span class="gradient-text">Quantum Hardware</span></h2>
@@ -1160,7 +1262,7 @@ ul.check-list li::before {
 <!-- ════════════════════════════════════════════════════════════
      SLIDE 13: Business Model
      ════════════════════════════════════════════════════════════ -->
-<div class="slide" data-slide="12">
+<div class="slide" data-slide="14">
   <div class="content-wrapper" style="text-align:center;">
     <span class="tag">Business</span>
     <h2>Go-To-Market <span class="gradient-sunset">Strategy</span></h2>
@@ -1201,43 +1303,33 @@ ul.check-list li::before {
 <!-- ════════════════════════════════════════════════════════════
      SLIDE 14: Roadmap
      ════════════════════════════════════════════════════════════ -->
-<div class="slide" data-slide="13">
+<div class="slide" data-slide="15">
   <div class="content-wrapper">
     <span class="tag">Roadmap</span>
     <h2>What's <span class="gradient-cool">Next</span></h2>
     <div class="two-col" style="margin-top:36px;">
       <div>
         <div class="card" style="margin-bottom:16px; border-left:3px solid var(--accent-green);">
-          <p style="font-size:12px; color:var(--accent-green); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">✓ Complete — v1.0</p>
-          <h3 style="font-size:16px;">Core Platform</h3>
-          <p style="font-size:14px;">LLM orchestrator, VQC circuits, autoencoder pipeline, 7 quantum backends, 7 LLM providers, dashboard, error mitigation, health DAG, BYOK architecture.</p>
+          <p style="font-size:12px; color:var(--accent-green); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">✓ Shipped — v1.3</p>
+          <h3 style="font-size:16px;">19 Agents & Router</h3>
+          <p style="font-size:14px;">LLM orchestrator, 19 specialized quantum agents, Quantum Router, Health DAG preflight, multi-vendor QPU manager, ZNE + REM error mitigation, and 329 verified tests.</p>
         </div>
         <div class="card" style="margin-bottom:16px; border-left:3px solid var(--accent-cyan);">
-          <p style="font-size:12px; color:var(--accent-cyan); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Q3 2026</p>
-          <h3 style="font-size:16px;">QAOA Optimizer</h3>
-          <p style="font-size:14px;">Combinatorial optimization module for supply chain, scheduling, and routing problems using Quantum Approximate Optimization.</p>
+          <p style="font-size:12px; color:var(--accent-cyan); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Q3-Q4 2026</p>
+          <h3 style="font-size:16px;">Production Hardening</h3>
+          <p style="font-size:14px;">Docker containerization, QASM validation, custom domain labels seeder, and RBAC security hardening.</p>
         </div>
         <div class="card" style="border-left:3px solid var(--accent-cyan);">
-          <p style="font-size:12px; color:var(--accent-cyan); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Q3 2026</p>
-          <h3 style="font-size:16px;">VQE Molecular Simulator</h3>
-          <p style="font-size:14px;">Molecular ground-state energy estimation for drug discovery and materials science applications.</p>
+          <p style="font-size:12px; color:var(--accent-cyan); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Q4 2026</p>
+          <h3 style="font-size:16px;">Enterprise Integration</h3>
+          <p style="font-size:14px;">SSO integration, custom domain label UI editors, and SOC 2 compliance readiness audit.</p>
         </div>
       </div>
       <div>
         <div class="card" style="margin-bottom:16px; border-left:3px solid var(--accent-orange);">
-          <p style="font-size:12px; color:var(--accent-orange); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Q4 2026</p>
-          <h3 style="font-size:16px;">Production Hardening</h3>
-          <p style="font-size:14px;">Docker containerization, QASM validation, rate limiting, RBAC multi-tenancy, and SOC 2 compliance preparation.</p>
-        </div>
-        <div class="card" style="margin-bottom:16px; border-left:3px solid var(--accent-orange);">
-          <p style="font-size:12px; color:var(--accent-orange); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Q4 2026</p>
-          <h3 style="font-size:16px;">Quantum Kernel Methods</h3>
-          <p style="font-size:14px;">Quantum-enhanced SVM for datasets where classical kernels underperform. Automatic kernel selection.</p>
-        </div>
-        <div class="card" style="border-left:3px solid var(--accent-pink);">
-          <p style="font-size:12px; color:var(--accent-pink); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">2027</p>
-          <h3 style="font-size:16px;">Error Correction (QEC)</h3>
-          <p style="font-size:14px;">Logical qubit encoding via surface codes as hardware matures. Transition from NISQ mitigation to fault-tolerant circuits.</p>
+          <p style="font-size:12px; color:var(--accent-orange); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">2027+</p>
+          <h3 style="font-size:16px;">Fault-Tolerant Era (QEC)</h3>
+          <p style="font-size:14px;">Transitioning from NISQ software-level error mitigation to logical qubit encoding via surface codes as QPUs scale to 1000+ physical qubits.</p>
         </div>
       </div>
     </div>
@@ -1247,7 +1339,7 @@ ul.check-list li::before {
 <!-- ════════════════════════════════════════════════════════════
      SLIDE 15: Closing / CTA
      ════════════════════════════════════════════════════════════ -->
-<div class="slide" data-slide="14">
+<div class="slide" data-slide="16">
   <div style="text-align:center; max-width:800px;">
     <div class="logo-mark" style="justify-content:center; margin-bottom:32px;">
       <div class="orb pulse-glow" style="width:56px; height:56px; font-size:26px;">Q</div>
@@ -1263,20 +1355,20 @@ ul.check-list li::before {
 
     <div class="four-col" style="margin-top:48px;">
       <div class="stat">
-        <div class="value" style="font-size:36px;" class="gradient-text"><span class="gradient-text">7</span></div>
-        <div class="label">QPU Backends</div>
+        <div class="value" style="font-size:36px;"><span class="gradient-text">19</span></div>
+        <div class="label">Quantum Agents</div>
       </div>
       <div class="stat">
         <div class="value" style="font-size:36px;"><span class="gradient-cool">7</span></div>
+        <div class="label">QPU Backends</div>
+      </div>
+      <div class="stat">
+        <div class="value" style="font-size:36px;"><span class="gradient-warm">7</span></div>
         <div class="label">LLM Providers</div>
       </div>
       <div class="stat">
-        <div class="value" style="font-size:36px;"><span class="gradient-warm">127</span></div>
-        <div class="label">Max Qubits</div>
-      </div>
-      <div class="stat">
-        <div class="value" style="font-size:36px;"><span class="gradient-sunset">0</span></div>
-        <div class="label">Lines of Quantum Code</div>
+        <div class="value" style="font-size:36px;"><span class="gradient-sunset">329</span></div>
+        <div class="label">Verified Tests</div>
       </div>
     </div>
 
@@ -1286,7 +1378,7 @@ ul.check-list li::before {
     </div>
 
     <p style="margin-top:40px; font-size:13px; color:var(--text-dim);">
-      Confidential · July 2026 · Version 1.0
+      Confidential · July 2026 · Version 1.3
     </p>
   </div>
 </div>
