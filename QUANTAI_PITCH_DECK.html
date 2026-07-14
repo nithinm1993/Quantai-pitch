@@ -691,21 +691,21 @@ ul.check-list li::before {
       </div>
       <div class="pipeline-arrow">→</div>
       <div class="pipeline-step">
-        <div class="step-icon" style="background:rgba(0,210,255,0.1);">🧠</div>
-        <div class="step-label">LLM Agent</div>
-        <div class="step-sub">Intent + Payload</div>
+        <div class="step-icon" style="background:rgba(0,210,255,0.1);">🔀</div>
+        <div class="step-label">Quantum Router</div>
+        <div class="step-sub">Intent Classifier</div>
       </div>
       <div class="pipeline-arrow">→</div>
       <div class="pipeline-step">
-        <div class="step-icon" style="background:rgba(0,230,118,0.1);">🗜️</div>
-        <div class="step-label">Autoencoder</div>
-        <div class="step-sub">512→8 dim</div>
+        <div class="step-icon" style="background:rgba(0,230,118,0.1);">🧠</div>
+        <div class="step-label">19 Agents</div>
+        <div class="step-sub">Specialized Engine</div>
       </div>
       <div class="pipeline-arrow">→</div>
       <div class="pipeline-step">
         <div class="step-icon" style="background:rgba(248,87,166,0.1);">⚛️</div>
-        <div class="step-label">VQC</div>
-        <div class="step-sub">Quantum Circuit</div>
+        <div class="step-label">QPU Execution</div>
+        <div class="step-sub">Sim or Hardware</div>
       </div>
       <div class="pipeline-arrow">→</div>
       <div class="pipeline-step">
@@ -722,16 +722,16 @@ ul.check-list li::before {
     </div>
     <div class="three-col" style="margin-top:36px; text-align:left;">
       <div class="card">
-        <h3 style="font-size:15px;"><span class="gradient-text">Intent Classification</span></h3>
-        <p style="font-size:13px;">LLM classifies user input as CONVERSATIONAL, QUANTUM_TASK, or INFORMATION — so "hi" never triggers a quantum pipeline.</p>
+        <h3 style="font-size:15px;"><span class="gradient-text">LLM Quantum Router</span></h3>
+        <p style="font-size:13px;">Dynamically routes prompts to one of 19 specialized quantum algorithms based on natural language intent (or falls back to keyword matching if LLM is offline).</p>
       </div>
       <div class="card">
-        <h3 style="font-size:15px;"><span class="gradient-cool">Hybrid VQC Model</span></h3>
-        <p style="font-size:13px;">PennyLane quantum circuit natively integrated with PyTorch autograd. AmplitudeEmbedding → StronglyEntanglingLayers → PauliZ measurements.</p>
+        <h3 style="font-size:15px;"><span class="gradient-cool">Specialized QPU Engines</span></h3>
+        <p style="font-size:13px;">Selects and instantiates the dedicated quantum circuit—ranging from autoencoder-compressed VQC to molecular VQE, QAOA graph optimization, or Shor's factorization.</p>
       </div>
       <div class="card">
-        <h3 style="font-size:15px;"><span class="gradient-sunset">Semantic Memory</span></h3>
-        <p style="font-size:13px;">FAISS vector store remembers past executions. The LLM references historical results to avoid redundant computations.</p>
+        <h3 style="font-size:15px;"><span class="gradient-sunset">Error-Mitigated Results</span></h3>
+        <p style="font-size:13px;">Corrects physical hardware gate and readout errors via ZNE and confusion matrix inversion before generating a structured markdown report.</p>
       </div>
     </div>
   </div>
